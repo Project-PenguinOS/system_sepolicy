@@ -225,6 +225,9 @@ allow appdomain app_zygote:fd use;
 allow appdomain app_zygote_tmpfs:file { read write getattr map };
 allow appdomain app_zygote:memfd_file { read write getattr map };
 
+allow appdomain appdomain_tmpfs:file open;
+allow appdomain self:memfd_file open;
+
 # gdbserver for ndk-gdb reads the zygote.
 # valgrind needs mmap exec for zygote
 allow appdomain zygote_exec:file rx_file_perms;
